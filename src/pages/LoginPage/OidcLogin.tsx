@@ -9,9 +9,8 @@ import { useAuth } from 'contexts/AuthProvider';
 //   REACT_APP_OIDC_LABEL="Login with SURFconext"   (optional)
 // OWSEC redirects back to this page with ?oidc_code=<one-time code> or ?oidc_error=<reason>.
 
-// @ts-ignore
-const env = () => (window?._env_ ?? {}) as Record<string, string | undefined>;
-const viteEnv = (import.meta as any).env ?? {};
+const env = () => window?._env_ ?? {};
+const viteEnv = import.meta.env;
 
 export const isOidcEnabled = () =>
   (env().REACT_APP_OIDC_ENABLED ?? viteEnv.VITE_OIDC_ENABLED ?? '').toString().toLowerCase() === 'true';
