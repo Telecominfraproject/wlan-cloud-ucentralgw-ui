@@ -4,6 +4,7 @@ import { ChangePasswordForm } from './ChangePasswordForm';
 import { ForgotPasswordForm } from './ForgotPasswordForm';
 import { LoginForm } from './LoginForm';
 import { MfaForm } from './MfaForm';
+import { OidcLoginButton, useOidcCallback } from './OidcLogin';
 import { LoginFormProps } from 'models/Login';
 
 interface LoginPageProps {
@@ -15,6 +16,7 @@ const LoginPage = ({ lightLogo, darkLogo }: LoginPageProps) => {
   const [activeForm, setActiveForm] = useState<LoginFormProps>({ form: 'login' });
   const { colorMode } = useColorMode();
   const loginBg = useColorModeValue('gray.100', 'gray.700');
+  const oidc = useOidcCallback();
 
   const getForm = React.useCallback(() => {
     if (activeForm.form === 'login') return <LoginForm setActiveForm={setActiveForm} />;
@@ -42,6 +44,7 @@ const LoginPage = ({ lightLogo, darkLogo }: LoginPageProps) => {
             direction="column"
           >
             {getForm()}
+            {activeForm.form === 'login' ? <OidcLoginButton error={oidc.error} isRedeeming={oidc.isRedeeming} /> : null}
           </Flex>
         </Center>
       </Center>
